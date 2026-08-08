@@ -6,7 +6,7 @@ import java.time.Duration;
 
 /**
  * Зависимость сервиса временно недоступна (например, разомкнут circuit breaker Redis).
- * Содержит рекомендуемое время до повторной попытки для заголовка {@code Retry-After}.
+ * Содержит рекомендуемое время до повторной попытки для заголовка Retry-After.
  */
 public class ServiceUnavailableException extends ApplicationException {
 

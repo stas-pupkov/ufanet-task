@@ -11,7 +11,7 @@ import ru.ufanet.task.cache.listener.SubscriptionEventListener;
 
 /**
  * Останавливает и запускает консьюмер событий кэш-сервиса вслед за состоянием circuit
- * breaker {@code redis}.
+ * breaker redis.
  *
  * <p>Пока Redis недоступен, нет смысла разбирать очередь: каждое сообщение будет падать,
  * уходить в повторные попытки и в итоге — в dead-letter очередь. Приостановка консьюмера

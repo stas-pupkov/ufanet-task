@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 
 /**
  * Нарушено бизнес-правило, которое невозможно выразить аннотациями Bean Validation
- * (например, требует сравнения с "текущей датой" из внедрённого {@link java.time.Clock}).
+ * (например, требует сравнения с "текущей датой" из внедрённого Clock).
  */
 public class ValidationException extends ApplicationException {
 

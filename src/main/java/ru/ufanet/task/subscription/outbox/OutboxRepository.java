@@ -18,7 +18,7 @@ public interface OutboxRepository extends JpaRepository<OutboxMessage, UUID> {
 
     /**
      * Забирает батч неотправленных сообщений, готовых к (повторной) публикации,
-     * блокируя строки {@code SKIP LOCKED} — безопасно при нескольких инстансах релея.
+     * блокируя строки SKIP LOCKED — безопасно при нескольких инстансах релея.
      *
      * @param now  текущий момент времени
      * @param page параметры батча

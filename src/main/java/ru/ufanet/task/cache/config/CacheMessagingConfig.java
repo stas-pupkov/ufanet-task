@@ -50,7 +50,7 @@ public class CacheMessagingConfig {
 
     /**
      * Привязывает очередь кэш-сервиса сразу ко всем известным типам событий. При появлении
-     * нового {@link EventType} привязка добавится автоматически, без правок конфигурации.
+     * нового EventType привязка добавится автоматически, без правок конфигурации.
      */
     @Bean
     public Declarables userProfileBindings(TopicExchange subscriptionsEventsExchange, Queue userProfileQueue) {

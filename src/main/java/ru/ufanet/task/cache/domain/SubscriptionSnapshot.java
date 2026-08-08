@@ -6,8 +6,8 @@ import ru.ufanet.task.common.event.SubscriptionActivatedEvent;
 import java.time.LocalDate;
 
 /**
- * Снимок активной подписки, актуализируемый по событиям {@code subscription.activated}
- * и {@code subscription.deactivated}.
+ * Снимок активной подписки, актуализируемый по событиям subscription.activated
+ * и subscription.deactivated.
  */
 public record SubscriptionSnapshot(
         SubscriptionType type,

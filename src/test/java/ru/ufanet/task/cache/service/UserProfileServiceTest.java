@@ -21,7 +21,7 @@ import static org.mockito.Mockito.when;
 /**
  * Проверяет сборку профиля из данных репозитория. Поведение circuit breaker (фолбэк на
  * 503 при недоступности Redis) применяется через AOP-прокси и покрыто интеграционным
- * тестом, а не здесь — в юнит-тесте аннотация {@code @CircuitBreaker} не действует.
+ * тестом, а не здесь — в юнит-тесте аннотация @CircuitBreaker не действует.
  */
 @ExtendWith(MockitoExtension.class)
 class UserProfileServiceTest {

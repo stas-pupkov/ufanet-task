@@ -21,11 +21,11 @@ import java.util.Set;
  *
  * <p>Структуры данных:
  * <ul>
- *     <li>{@code user:{id}:subscriptions} — hash, поле = тип подписки, значение = JSON
+ *     <li>user:{id}:subscriptions — hash, поле = тип подписки, значение = JSON
  *     снимка активной подписки. При деактивации поле удаляется;</li>
- *     <li>{@code user:{id}:invoices:index} — zset, member = id счёта, score = дата
+ *     <li>user:{id}:invoices:index — zset, member = id счёта, score = дата
  *     выставления (epoch day), используется для пагинации "от новых к старым";</li>
- *     <li>{@code user:{id}:invoices:data} — hash, поле = id счёта, значение = JSON счёта.</li>
+ *     <li>user:{id}:invoices:data — hash, поле = id счёта, значение = JSON счёта.</li>
  * </ul>
  *
  * <p>Запись счёта — это две отдельные команды (не в MULTI/EXEC): атомарность здесь не

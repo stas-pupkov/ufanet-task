@@ -19,7 +19,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Проверяет, что за один запуск {@code BillingJob} "дожимает" бэклог: продолжает забирать
+ * Проверяет, что за один запуск BillingJob "дожимает" бэклог: продолжает забирать
  * батчи, пока очередной не окажется неполным, а не ограничивается одним батчем в сутки.
  */
 @ExtendWith(MockitoExtension.class)

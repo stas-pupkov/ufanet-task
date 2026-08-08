@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * Снимок выставленного счёта, записываемый по событию {@code invoice.issued}.
+ * Снимок выставленного счёта, записываемый по событию invoice.issued.
  */
 public record InvoiceSnapshot(
         UUID invoiceId,

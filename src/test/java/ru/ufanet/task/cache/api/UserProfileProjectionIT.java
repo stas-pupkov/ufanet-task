@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * Проверяет, что события из сервиса подписок доезжают через RabbitMQ до кэш-сервиса
- * и корректно отражаются в ответе {@code GET /api/v1/users/{id}}, включая пагинацию счетов.
+ * и корректно отражаются в ответе GET /api/v1/users/{id}, включая пагинацию счетов.
  */
 @Testcontainers
 @SpringBootTest

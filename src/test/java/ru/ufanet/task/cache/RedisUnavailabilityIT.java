@@ -30,13 +30,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * Проверяет реакцию на недоступность Redis: контейнеры этого класса не переиспользуются
- * с остальными IT-тестами (не реализует {@code IntegrationTestContainers}) — Redis здесь
+ * с остальными IT-тестами (не реализует IntegrationTestContainers) — Redis здесь
  * ставится на паузу посреди теста, что сломало бы соседние тесты, если бы контейнер был
  * общим.
  *
- * <p>Используется {@code docker pause}/{@code unpause}, а не {@code stop}/{@code start}:
+ * <p>Используется docker pause/unpause, а не stop/start:
  * остановка контейнера освобождает его порт, и при повторном запуске Testcontainers
- * назначит новый — тогда уже созданный {@code RedisConnectionFactory} в контексте
+ * назначит новый — тогда уже созданный RedisConnectionFactory в контексте
  * приложения продолжит стучаться в старый, несуществующий порт. Пауза замораживает
  * процессы внутри контейнера, не трогая его сетевые настройки.
  *

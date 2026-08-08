@@ -42,7 +42,7 @@ public class Subscription {
 
     /**
      * Якорный день месяца, к которому привязано выставление счетов. Не меняется на
-     * протяжении жизни подписки — см. {@link BillingCalendar}.
+     * протяжении жизни подписки — см. BillingCalendar.
      */
     @Column(name = "billing_day", nullable = false)
     private int billingDay;
