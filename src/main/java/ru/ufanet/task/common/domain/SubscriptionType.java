@@ -5,7 +5,6 @@ package ru.ufanet.task.common.domain;
  * поэтому вынесен в общий пакет, а не в один из бизнес-контекстов.
  */
 public enum SubscriptionType {
-
     BASIC,
     PRO
 }

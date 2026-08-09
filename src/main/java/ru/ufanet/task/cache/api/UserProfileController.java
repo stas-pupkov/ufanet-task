@@ -32,8 +32,8 @@ public class UserProfileController {
      */
     @GetMapping
     public UserProfileResponse getUserProfile(@PathVariable Long userId,
-                                               @RequestParam(defaultValue = "0") @Min(0) int page,
-                                               @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+                                              @RequestParam(defaultValue = "0") @Min(0) int page,
+                                              @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
         UserProfileSnapshot snapshot = userProfileService.getUserProfile(userId, page, size);
         return UserProfileResponse.from(userId, snapshot, page, size);
     }

@@ -9,15 +9,6 @@ import org.springframework.amqp.rabbit.listener.RabbitListenerEndpointRegistry;
 import org.springframework.stereotype.Component;
 import ru.ufanet.task.cache.listener.SubscriptionEventListener;
 
-/**
- * Останавливает и запускает консьюмер событий кэш-сервиса вслед за состоянием circuit
- * breaker redis.
- *
- * <p>Пока Redis недоступен, нет смысла разбирать очередь: каждое сообщение будет падать,
- * уходить в повторные попытки и в итоге — в dead-letter очередь. Приостановка консьюмера
- * оставляет сообщения в основной очереди нетронутыми; после восстановления Redis они
- * будут обработаны в обычном порядке.
- */
 @Component
 public class RedisCircuitBreakerListenerCoordinator {
 

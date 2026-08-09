@@ -1,5 +1,7 @@
 package ru.ufanet.task.cache.config;
 
+import java.util.Arrays;
+import java.util.List;
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Declarables;
@@ -11,13 +13,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.ufanet.task.common.event.EventType;
 
-import java.util.Arrays;
-import java.util.List;
-
-/**
- * Очередь, через которую кэш-сервис получает события, объявлена на стороне консьюмера —
- * а не в общем пакете вместе с обменником — так как это деталь конкретного потребителя.
- */
 @Configuration
 public class CacheMessagingConfig {
 

@@ -19,11 +19,6 @@ import ru.ufanet.task.common.exception.ServiceUnavailableException;
 
 import java.util.List;
 
-/**
- * Единая обработка ошибок API для обоих сервисов. Ответы отдаются в формате
- * ProblemDetail (RFC 7807), чтобы клиент получал предсказуемую структуру
- * независимо от того, какой сервис обработал запрос.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

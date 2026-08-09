@@ -13,11 +13,6 @@ import ru.ufanet.task.common.exception.ServiceUnavailableException;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Читает профиль пользователя из Redis. Обе операции чтения (активные подписки и
- * страница счетов) выполняются под одним circuit breaker — если Redis недоступен, обе
- * должны отказать быстро и одинаково, а не наполовину успешно вернуть частичные данные.
- */
 @Service
 public class UserProfileService {
 

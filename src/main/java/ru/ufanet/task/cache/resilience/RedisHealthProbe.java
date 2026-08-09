@@ -10,14 +10,6 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/**
- * Периодически пингует Redis через тот же circuit breaker, что и обычные запросы.
- *
- * <p>Без активного опроса контур мог бы застрять в HALF_OPEN: Resilience4j сам
- * переводит его туда из OPEN по таймауту, но для перехода в CLOSED или
- * обратно в OPEN ему нужны реальные вызовы. Если пользовательских запросов долго
- * не было, первым таким "пробным" вызовом иначе стал бы запрос настоящего пользователя.
- */
 @Component
 @ConditionalOnProperty(prefix = "app.scheduling", name = "enabled", matchIfMissing = true)
 public class RedisHealthProbe {

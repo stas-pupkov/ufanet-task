@@ -2,6 +2,10 @@ package ru.ufanet.task.cache.repository;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ZSetOperations;
@@ -11,28 +15,6 @@ import ru.ufanet.task.cache.domain.InvoiceSnapshot;
 import ru.ufanet.task.cache.domain.SubscriptionSnapshot;
 import ru.ufanet.task.common.domain.SubscriptionType;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
-
-/**
- * Хранит проекцию профиля пользователя в Redis.
- *
- * <p>Структуры данных:
- * <ul>
- *     <li>user:{id}:subscriptions — hash, поле = тип подписки, значение = JSON
- *     снимка активной подписки. При деактивации поле удаляется;</li>
- *     <li>user:{id}:invoices:index — zset, member = id счёта, score = дата
- *     выставления (epoch day), используется для пагинации "от новых к старым";</li>
- *     <li>user:{id}:invoices:data — hash, поле = id счёта, значение = JSON счёта.</li>
- * </ul>
- *
- * <p>Запись счёта — это две отдельные команды (не в MULTI/EXEC): атомарность здесь не
- * нужна, так как обе операции идемпотентны, а слушатель подтверждает сообщение брокеру
- * только после того, как обе успешно выполнены. Если процесс упадёт между ними, сообщение
- * останется неподтверждённым и будет обработано повторно, восстановив консистентность.
- */
 @Repository
 public class UserProfileRedisRepository {
 
@@ -69,8 +51,7 @@ public class UserProfileRedisRepository {
 
     public InvoicePageSnapshot findInvoicesPage(Long userId, int page, int size) {
         String indexKey = invoicesIndexKey(userId);
-        Long total = zSetOps.zCard(indexKey);
-        long totalElements = total == null ? 0 : total;
+        long totalElements = zSetOps.zCard(indexKey);
         if (totalElements == 0) {
             return new InvoicePageSnapshot(List.of(), 0);
         }
@@ -78,7 +59,7 @@ public class UserProfileRedisRepository {
         long start = (long) page * size;
         long end = start + size - 1;
         Set<String> orderedInvoiceIds = zSetOps.reverseRange(indexKey, start, end);
-        if (orderedInvoiceIds == null || orderedInvoiceIds.isEmpty()) {
+        if (orderedInvoiceIds.isEmpty()) {
             return new InvoicePageSnapshot(List.of(), totalElements);
         }
 

@@ -16,25 +16,10 @@
 
 ## Архитектура
 
-```mermaid
-flowchart LR
-    Client -->|"POST /users/{id}/subscriptions"| SubApi[SubscriptionController]
-    SubApi --> SubSvc[SubscriptionService]
-    SubSvc --> DB[("PostgreSQL: subscriptions, invoices, outbox_messages")]
-    Job["BillingJob (@Scheduled)"] --> Issuer[InvoiceIssuer]
-    Issuer --> DB
-    Relay["OutboxRelay (@Scheduled)"] -->|"неотправленные записи"| DB
-    Relay -->|"publisher confirms"| MQ["RabbitMQ: exchange subscriptions.events"]
-    MQ --> Listener[SubscriptionEventListener]
-    Listener --> Redis[("Redis: проекция профиля пользователя")]
-    Client2[Client] -->|"GET /users/{id}"| CacheApi[UserProfileController]
-    CacheApi --> Redis
-```
-
 Код разделён на три пакета верхнего уровня:
 
-- `ru.ufanet.task.subscription` — сервис управления подписками (PostgreSQL, RabbitMQ-продюсер);
-- `ru.ufanet.task.cache` — кэш-сервис профиля пользователя (Redis, RabbitMQ-консьюмер);
+- `ru.ufanet.task.subscription` — сервис управления подписками;
+- `ru.ufanet.task.cache` — кэш-сервис профиля пользователя;
 - `ru.ufanet.task.common` — единственная точка связи между ними: контракт событий
   (`common.event`), общая топология обменника RabbitMQ (`common.messaging`), общий словарь
   предметной области (`common.domain`) и общая инфраструктура (обработка ошибок, конфигурация).
@@ -112,7 +97,7 @@ docker compose up -d
 ```
 
 Приложение поднимется на `http://localhost:8080`. Swagger UI — `/swagger-ui.html`,
-здоровье — `/actuator/health`.
+доступность — `/actuator/health`.
 
 По умолчанию сервис подключается к PostgreSQL/RabbitMQ/Redis из `docker-compose.yml` на
 `localhost`; для другого окружения переопределите переменные окружения

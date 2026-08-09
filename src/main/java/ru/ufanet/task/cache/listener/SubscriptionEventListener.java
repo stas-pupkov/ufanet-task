@@ -19,15 +19,6 @@ import ru.ufanet.task.common.event.SubscriptionDeactivatedEvent;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
-/**
- * Актуализирует проекцию профиля пользователя в Redis по событиям из сервиса подписок.
- *
- * <p>Все операции над Redis, которые выполняет обработчик (перезапись поля в hash,
- * удаление поля, добавление в zset), — идемпотентны сами по себе. Поэтому повторная
- * доставка одного и того же сообщения (например, после сбоя между двумя записями в
- * UserProfileRedisRepository.appendInvoice) не требует отдельной таблицы
- * дедупликации: повторное применение события просто перезапишет те же данные.
- */
 @Component
 public class SubscriptionEventListener {
 
